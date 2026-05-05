@@ -1,34 +1,73 @@
-# Mission Board (assessment scaffold)
+# Mission Board Assignment
 
-Minimal Django REST Framework API + React (Vite) UI for local exercise.
+## 🚀 Overview
 
-## Backend
+This is a full-stack task management application built using Django REST Framework (backend) and React (frontend).
+The project was initially broken and has been fixed, connected, and made fully functional.
 
-```bash
+---
+
+## 🛠 Tech Stack
+
+* Backend: Django, Django REST Framework
+* Frontend: React (Vite)
+* Database: SQLite
+* Authentication: Token-based authentication
+
+---
+
+## ✨ Features
+
+* User login with token authentication
+* Create new tasks
+* View tasks (with pagination)
+* Shuffle task order (stress feature)
+* Filter overdue tasks
+* REST API integration
+
+---
+
+## ⚙️ Setup Instructions
+
+### Backend
+
+```
 cd backend
-python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python manage.py migrate
-python manage.py createsuperuser
-python manage.py runserver 0.0.0.0:8000
+python manage.py runserver
 ```
 
-Create a token for the UI (example):
+---
 
-```bash
-.venv/bin/python manage.py shell -c "from django.contrib.auth import get_user_model; from rest_framework.authtoken.models import Token; U=get_user_model(); u=U.objects.first(); Token.objects.get_or_create(user=u); print(Token.objects.get(user=u).key)"
+### Frontend
+
 ```
-
-## Frontend
-
-```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Sign in with the API user credentials; the UI stores the returned DRF token in `localStorage`.
+---
 
-## Note for organizers
+## 📡 API Endpoints
 
-See `evaluator/ANSWER_KEY.txt` for known issues in this scaffold (not for candidates).
+* POST /api/auth/token/
+* GET /api/tasks/
+* POST /api/tasks/
+* POST /api/tasks/reorder/
+
+---
+
+## 🐞 Fixes Done
+
+* Fixed pagination handling issue
+* Fixed create task refresh issue
+* Connected frontend with backend APIs
+* Fixed broken project structure
+
+---
+
+## 👤 Author
+
+Muskan Gupta
